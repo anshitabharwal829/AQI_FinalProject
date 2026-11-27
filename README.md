@@ -10,7 +10,7 @@ python3 -m venv .venv
 .venv/bin/streamlit run app.py
 ```
 
-Then open http://localhost:8501.
+Then open the URL it prints (usually http://localhost:8501).
 
 ## Features
 

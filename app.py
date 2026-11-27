@@ -90,8 +90,10 @@ with tabs[0]:
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Average AQI", f"{valid['AQI'].mean():.0f}")
         c2.metric("Poor or worse days", f"{(valid['AQI'] > 200).mean():.1%}")
-        c3.metric("Most polluted city", by_city.index[0], f"avg {by_city['Average'].iloc[0]:.0f}", delta_color="off")
-        c4.metric("Cleanest city", by_city.index[-1], f"avg {by_city['Average'].iloc[-1]:.0f}", delta_color="off")
+        c3.metric("Most polluted city", by_city.index[0])
+        c3.caption(f"Average AQI {by_city['Average'].iloc[0]:.0f}")
+        c4.metric("Cleanest city", by_city.index[-1])
+        c4.caption(f"Average AQI {by_city['Average'].iloc[-1]:.0f}")
 
         worst = valid.loc[valid["AQI"].idxmax()]
         st.caption(
@@ -148,7 +150,7 @@ with tabs[1]:
     monthly.index = monthly.index.astype(str)
     fig = px.imshow(monthly, aspect="auto", color_continuous_scale=SEQUENTIAL,
                     labels=dict(x="Month", y="Year", color=metric), text_auto=".1f",
-                    title=f"Average {metric} by month and year (selected cities)")
+                    title=f"Average {metric} by month and year (all cities in the sidebar filter)")
     show(fig, 360)
 
 # ---------- City comparison ----------
@@ -198,7 +200,7 @@ with tabs[4]:
     model_name = c1.selectbox("Model", list(core.MODELS))
     split_label = c2.radio(
         "How to test", ["Random 20%", "Most recent 20%"], horizontal=True,
-        help="'Most recent' is the harder, more realistic test: the model never sees the test period.",
+        help="'Most recent' tests on a period the model never saw. Scores can differ because that period has its own pollution levels.",
     )
     split = "time" if split_label == "Most recent 20%" else "random"
 
